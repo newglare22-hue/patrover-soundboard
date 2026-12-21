@@ -11,7 +11,7 @@ rm -rf out && mkdir -p out/classes out/dex
 "$BT/aapt2" compile --dir res -o out/res.zip
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -o out/base.apk out/res.zip \
   --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0
-javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -classpath "$JAR" \
+javac -nowarn -Xlint:-options -encoding UTF-8 --release 8 -classpath "$JAR" \
   -d out/classes $(find src -name '*.java')
 "$BT/d8" --release --min-api 24 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
 cp out/base.apk out/unsigned.apk
